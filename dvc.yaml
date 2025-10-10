@@ -1,0 +1,42 @@
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - src/data_ingestion.py
+    params:
+    - data_ingestion.test_size
+    outs:
+    - data/raw
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - data/raw
+    - src/data_preprocessing.py
+    outs:
+    - data/processed
+  feature_engineering:
+    cmd: python src/feature_engg.py
+    deps:
+    - data/processed
+    - src/feature_engg.py
+    params:
+    - feature_engg.max_features
+    outs:
+    - data/modelling
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - data/modelling
+    - src/model_building.py
+    params:
+    - model_building.n_estimators
+    - model_building.random_state
+    outs:
+    - models/model.pkl
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - models/model.pkl
+    - src/model_evaluation.py
+    metrics:
+    - reports/eval_met.json

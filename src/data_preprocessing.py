@@ -2,6 +2,7 @@ import pandas as pd
 import os
 import logging
 import string
+import yaml
 
 # Importing NLTK for natural language processing
 import nltk
@@ -37,6 +38,15 @@ file_handler.setFormatter(formatter)
 logger.addHandler(console_handler)
 logger.addHandler(file_handler)
 
+def load_yaml(params_path:str)->dict:
+    try:
+        with open(params_path,"r") as file:
+            params = yaml.safe_load(file)
+        logging.info("Parmas file is loaded")
+        return params
+    except Exception as e:
+        logger.info("Error faced while loading params file")
+        raise e
 
 def preprocess_text(text: str) -> str:
     """
@@ -92,6 +102,8 @@ def preprocess_df(df, target_col='target', text_col = "text") -> pd.DataFrame:
 def main(text_col = 'text', target_col = 'target'):
 
     try:
+        params = load_yaml('params.yaml')
+
         train_data_path = './data/raw/train.csv'
         test_data_path = './data/raw/test.csv'
 

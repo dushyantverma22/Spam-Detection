@@ -2,6 +2,7 @@ import pandas as pd
 import logging
 import os
 from sklearn.model_selection import train_test_split
+import yaml
 
 ## Create logs directory if it doesn't exist
 log_dir = "logs"
@@ -25,6 +26,15 @@ file_handler.setFormatter(formatter)
 logger.addHandler(console_handler)
 logger.addHandler(file_handler)
 
+def load_yaml(params_path:str)->dict:
+    try:
+        with open(params_path,"r") as file:
+            params = yaml.safe_load(file)
+        logging.info("Parmas file is loaded")
+        return params
+    except Exception as e:
+        logger.info("Error faced while loading params file")
+        raise e
 
 def load_data(file_path: str) -> pd.DataFrame:
     """
@@ -74,8 +84,10 @@ def save_data(train_data: pd.DataFrame,test_data: pd.DataFrame, data_path: str)-
 
 def main():
     try:
+        params = load_yaml('params.yaml')['data_ingestion']
+
         raw_data_file = 'https://raw.githubusercontent.com/dushyantverma22/Spam-Detection/refs/heads/main/experiments/spam.csv'
-        test_size = 0.2
+        test_size = params['test_size']
 
         # Load data
         df = load_data(raw_data_file)
