@@ -8,3 +8,4 @@ wordcloud
 nltk
 pyyaml
 dvc
+mlflow

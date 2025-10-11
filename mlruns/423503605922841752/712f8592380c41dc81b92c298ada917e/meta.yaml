@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/423503605922841752/712f8592380c41dc81b92c298ada917e/artifacts
+end_time: 1760188909404
+entry_point_name: ''
+experiment_id: '423503605922841752'
+lifecycle_stage: active
+run_id: 712f8592380c41dc81b92c298ada917e
+run_name: unequaled-ape-504
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1760188891807
+status: 3
+tags: []
+user_id: Oliver
